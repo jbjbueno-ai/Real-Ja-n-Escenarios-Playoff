@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Escenarios Real Jaén & Antoniano</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --jaen-morado: #4b1b5f;
+      --jaen-oro: #f2c94c;
+      --antoniano-naranja: #f2994a;
+      --bg: #f7f7f7;
+      --card: #ffffff;
+      --ok: #27ae60;
+      --bad: #c0392b;
+      --warn: #f39c12;
+      --text-main: #222;
+      --text-soft: #555;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 10px 32px;
+    }
+    h1 {
+      font-size: 1.1rem;
+      text-align: center;
+      margin: 0 0 10px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--jaen-morado), #7b2cbf);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .section {
+      margin-top: 14px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 10px 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .section-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .tag-jaen {
+      background: var(--jaen-morado);
+      color: #fff;
+    }
+    .tag-antoniano {
+      background: var(--antoniano-naranja);
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+    .question {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 8px 0 6px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    button {
+      flex: 1;
+      min-width: 0;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.1s ease;
+      white-space: nowrap;
+    }
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2) inset;
+    }
+    .btn-main {
+      background: var(--jaen-morado);
+      color: #fff;
+    }
+    .btn-alt {
+      background: #eee;
+      color: var(--text-main);
+    }
+    .btn-danger {
+      background: var(--bad);
+      color: #fff;
+    }
+    .btn-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+    .btn-warn {
+      background: var(--warn);
+      color: #fff;
+    }
+    .result {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .result span.icon {
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+    .result.ok {
+      background: rgba(39,174,96,0.08);
+      border: 1px solid rgba(39,174,96,0.4);
+    }
+    .result.bad {
+      background: rgba(192,57,43,0.08);
+      border: 1px solid rgba(192,57,43,0.4);
+    }
+    .result.warn {
+      background: rgba(243,156,18,0.08);
+      border: 1px solid rgba(243,156,18,0.4);
+    }
+    .result strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .hint {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+    .footer {
+      margin-top: 16px;
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Escenarios Jornada 34 · 2ª RFEF G4</h1>
+
+    <!-- REAL JAÉN -->
+    <section class="section" id="jaen-section">
+      <div class="section-header">
+        <span class="tag tag-jaen">Real Jaén</span>
+        <span>Playoff de ascenso</span>
+      </div>
+      <div class="subtitle">Toca las opciones según lo que vaya pasando.</div>
+
+      <div class="question">1️⃣ ¿Qué hace el Real Jaén vs Antoniano?</div>
+      <div class="btn-row">
+        <button class="btn-main" onclick="jaenSet('resultado','no_pierde')">Gana o Empata</button>
+        <button class="btn-danger" onclick="jaenSet('resultado','pierde')">Pierde</button>
+      </div>
+
+      <div id="jaen-step2" style="display:none;">
+        <div class="question">2️⃣ ¿Qué hace el Recreativo?</div>
+        <div class="btn-row">
+          <button class="btn-alt" onclick="jaenSet('recre','no_gana')">No gana (empata o pierde)</button>
+          <button class="btn-main" onclick="jaenSet('recre','gana')">Gana</button>
+        </div>
+      </div>
+
+      <div id="jaen-step3" style="display:none;">
+        <div class="question">3️⃣ ¿Qué pasa en el Xerez CD – UCAM?</div>
+        <div class="btn-row">
+          <button class="btn-alt" onclick="jaenSet('xerez_ucam','empate')">Empatan</button>
+          <button class="btn-danger" onclick="jaenSet('xerez_ucam','hay_ganador')">Hay ganador</button>
+        </div>
+      </div>
+
+      <div id="jaen-result"></div>
+
+      <div class="hint">
+        Regla clave: el Jaén solo cae al 6º si <strong>pierde</strong>, el <strong>Recre gana</strong> y además <strong>gana Xerez o UCAM</strong>.
+      </div>
+    </section>
+
+    <!-- ATLÉTICO ANTONIANO -->
+    <section class="section" id="antoniano-section">
+      <div class="section-header">
+        <span class="tag tag-antoniano">Atl. Antoniano</span>
+        <span>Playout de descenso</span>
+      </div>
+      <div class="subtitle">Mismo sistema: toca y ve el desenlace.</div>
+
+      <div class="question">1️⃣ ¿Qué hace el Antoniano vs Real Jaén?</div>
+      <div class="btn-row">
+        <button class="btn-ok" onclick="antSet('resultado','gana')">Gana</button>
+        <button class="btn-alt" onclick="antSet('resultado','empata')">Empata</button>
+        <button class="btn-danger" onclick="antSet('resultado','pierde')">Pierde</button>
+      </div>
+
+      <div id="ant-step2-empata" style="display:none;">
+        <div class="question">2️⃣ (Empata) ¿Qué hace La Unión?</div>
+        <div class="btn-row">
+          <button class="btn-alt" onclick="antSet('union_empata','no_gana')">No gana (empata o pierde)</button>
+          <button class="btn-main" onclick="antSet('union_empata','gana')">Gana</button>
+        </div>
+      </div>
+
+      <div id="ant-step3-empata" style="display:none;">
+        <div class="question">3️⃣ (Empata + gana La Unión) ¿Qué pasa en Yeclano – Estepona?</div>
+        <div class="btn-row">
+          <button class="btn-ok" onclick="antSet('yeclano_estepona','hay_ganador')">Hay ganador</button>
+          <button class="btn-warn" onclick="antSet('yeclano_estepona','empate')">Empatan</button>
+        </div>
+      </div>
+
+      <div id="ant-step2-pierde" style="display:none;">
+        <div class="question">2️⃣ (Pierde) ¿Qué hace La Unión?</div>
+        <div class="btn-row">
+          <button class="btn-ok" onclick="antSet('union_pierde','pierde')">Pierde</button>
+          <button class="btn-warn" onclick="antSet('union_pierde','no_pierde')">Empata o gana</button>
+        </div>
+      </div>
+
+      <div id="ant-result"></div>
+
+      <div class="hint">
+        Idea clave: el Antoniano está cómodo si <strong>gana</strong>, o si <strong>empata y La Unión no gana</strong>.
+      </div>
+    </section>
+
+    <div class="footer">
+      Lógica basada en la clasificación y desempates de la J33 (2ª RFEF G4).  
+      Puedes ajustar el código si cambian datos o normas.
+    </div>
+  </div>
+
+  <script>
+    // Estado Real Jaén
+    const jaenState = { resultado: null, recre: null, xerez_ucam: null };
+
+    function jaenSet(key, value) {
+      jaenState[key] = value;
+
+      const step2 = document.getElementById('jaen-step2');
+      const step3 = document.getElementById('jaen-step3');
+      const resultDiv = document.getElementById('jaen-result');
+
+      // Reset pasos
+      if (key === 'resultado') {
+        jaenState.recre = null;
+        jaenState.xerez_ucam = null;
+        step2.style.display = (value === 'pierde') ? 'block' : 'none';
+        step3.style.display = 'none';
+      }
+      if (key === 'recre') {
+        jaenState.xerez_ucam = null;
+        step3.style.display = (jaenState.resultado === 'pierde' && value === 'gana') ? 'block' : 'none';
+      }
+
+      // Calcular resultado
+      let html = '';
+      if (jaenState.resultado === 'no_pierde') {
+        html = renderResult('ok',
+          'Real Jaén CLASIFICADO',
+          'Con solo puntuar (ganar o empatar), el Jaén asegura el playoff sin depender de nadie.'
+        );
+      } else if (jaenState.resultado === 'pierde') {
+        if (!jaenState.recre) {
+          html = renderHint('Selecciona qué hace el Recreativo.');
+        } else if (jaenState.recre === 'no_gana') {
+          html = renderResult('ok',
+            'Real Jaén CLASIFICADO',
+            'Aunque pierda, si el Recre no gana, el Jaén sigue dentro del playoff.'
+          );
+        } else if (jaenState.recre === 'gana') {
+          if (!jaenState.xerez_ucam) {
+            html = renderHint('Ahora el desenlace depende del Xerez–UCAM.');
+          } else if (jaenState.xerez_ucam === 'empate') {
+            html = renderResult('ok',
+              'Real Jaén CLASIFICADO',
+              'Triple empate a 57: el Jaén no es el peor del mini-grupo y mantiene plaza de playoff.'
+            );
+          } else if (jaenState.xerez_ucam === 'hay_ganador') {
+            html = renderResult('bad',
+              'Real Jaén FUERA DEL PLAYOFF',
+              'Se da el escenario crítico: Jaén pierde, el Recre gana y Xerez o UCAM también ganan. El Jaén cae al 6º.'
+            );
+          }
+        }
+      }
+
+      resultDiv.innerHTML = html;
+    }
+
+    // Estado Antoniano
+    const antState = {
+      resultado: null,
+      union_empata: null,
+      yeclano_estepona: null,
+      union_pierde: null
+    };
+
+    function antSet(key, value) {
+      antState[key] = value;
+
+      const stepEmpata2 = document.getElementById('ant-step2-empata');
+      const stepEmpata3 = document.getElementById('ant-step3-empata');
+      const stepPierde2 = document.getElementById('ant-step2-pierde');
+      const resultDiv = document.getElementById('ant-result');
+
+      // Reset según rama
+      if (key === 'resultado') {
+        antState.union_empata = null;
+        antState.yeclano_estepona = null;
+        antState.union_pierde = null;
+        stepEmpata2.style.display = (value === 'empata') ? 'block' : 'none';
+        stepEmpata3.style.display = 'none';
+        stepPierde2.style.display = (value === 'pierde') ? 'block' : 'none';
+      }
+      if (key === 'union_empata') {
+        antState.yeclano_estepona = null;
+        stepEmpata3.style.display = (antState.resultado === 'empata' && value === 'gana') ? 'block' : 'none';
+      }
+
+      let html = '';
+      if (antState.resultado === 'gana') {
+        html = renderResult('ok',
+          'Antoniano A SALVO',
+          'Con la victoria, el Antoniano se olvida del 13º pase lo que pase en los demás campos.'
+        );
+      } else if (antState.resultado === 'empata') {
+        if (!antState.union_empata) {
+          html = renderHint('Selecciona qué hace La Unión.');
+        } else if (antState.union_empata === 'no_gana') {
+          html = renderResult('ok',
+            'Antoniano A SALVO',
+            'Empata y La Unión no gana: el Antoniano se mantiene fuera del playout.'
+          );
+        } else if (antState.union_empata === 'gana') {
+          if (!antState.yeclano_estepona) {
+            html = renderHint('Ahora importa el Yeclano–Estepona.');
+          } else if (antState.yeclano_estepona === 'hay_ganador') {
+            html = renderResult('ok',
+              'Antoniano A SALVO',
+              'Aunque gane La Unión, si Yeclano o Estepona ganan, el Antoniano no cae al 13º.'
+            );
+          } else if (antState.yeclano_estepona === 'empate') {
+            html = renderResult('warn',
+              'Antoniano EN PELIGRO (13º posible)',
+              'Empata el Antoniano, gana La Unión y empatan Yeclano y Estepona: es uno de los escenarios delicados para el 13º.'
+            );
+          }
+        }
+      } else if (antState.resultado === 'pierde') {
+        if (!antState.union_pierde) {
+          html = renderHint('Selecciona qué hace La Unión.');
+        } else if (antState.union_pierde === 'pierde') {
+          html = renderResult('ok',
+            'Antoniano A SALVO',
+            'Pierde, pero La Unión también pierde: el Antoniano se mantiene por delante del 13º.'
+          );
+        } else if (antState.union_pierde === 'no_pierde') {
+          html = renderResult('warn',
+            'Antoniano EN PELIGRO (13º posible)',
+            'Si el Antoniano pierde y La Unión puntúa, se abre la puerta a que caiga al playout.'
+          );
+        }
+      }
+
+      resultDiv.innerHTML = html;
+    }
+
+    function renderResult(type, title, text) {
+      let cls = 'ok', icon = '✅';
+      if (type === 'bad') { cls = 'bad'; icon = '❌'; }
+      if (type === 'warn') { cls = 'warn'; icon = '⚠️'; }
+      return `
+        <div class="result ${cls}">
+          <span class="icon">${icon}</span>
+          <div>
+            <strong>${title}</strong>
+            <span>${text}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHint(text) {
+      return `<div class="hint">${text}</div>`;
+    }
+  </script>
+</body>
+</html>
